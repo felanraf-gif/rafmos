@@ -1,4 +1,3 @@
-```python
 class SimpleAgent:
     def __init__(self, start):
         self.position = start
@@ -9,4 +8,3 @@ class SimpleAgent:
             self.position = next_positions[0]
         else:
             print("No valid moves found.")
-```

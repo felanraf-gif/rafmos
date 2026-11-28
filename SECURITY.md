@@ -1,6 +1,7 @@
 # Security Audit Report - GitMind
 
-## Date: 2026-03-20
+## Original audit date: 2026-03-20
+## Review update: 2026-11-28 (limited repository review)
 ## Version: 0.2.0
 
 ---
@@ -162,8 +163,12 @@ pip install -r requirements.txt
 
 ---
 
-## Conclusion:
+## Conclusion and assurance limits
 
-GitMind is **SECURE** for production use with the current implementation.
+This document records implementation claims and a limited review; it is **not** a security certification or evidence that the service is production-ready.
 
-All critical security measures have been implemented and tested.
+Production readiness: **NOT VERIFIED**.
+
+The review did not establish that every endpoint has effective authentication/authorization, that the deployed configuration matches this repository, or that dependencies are free of vulnerabilities. The test suite must be run against the reviewed commit and deployment configuration before making a readiness claim.
+
+A repository hygiene review also found runtime memory, feedback and learning-state files tracked in the public repository. They are removed from the current repository tree by this change and retained locally, but this does not remove copies from Git history, forks or caches. The repository data was checked for common credential patterns; no matching token/key patterns were found, but this is not a guarantee that all private content has been identified. If private data or a credential is later confirmed, coordinate history cleanup and credential rotation. Do not treat `.gitignore` alone as removal of previously committed data.

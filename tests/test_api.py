@@ -69,7 +69,7 @@ class TestReviewEndpoint:
 
     def test_review_success(self, client, sample_mr_payload):
         with patch('gitmind.main.webhook_handler') as mock_handler:
-            mock_handler.handle.return_value = {
+            mock_handler.process_mr_review.return_value = {
                 'success': True,
                 'comment_added': True
             }
@@ -115,4 +115,4 @@ class TestFeedbackEndpoint:
         response = client.get('/api/feedback/recent')
         assert response.status_code == 200
         data = json.loads(response.data)
-        assert 'feedback' in data
+        assert 'recent' in data

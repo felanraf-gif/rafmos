@@ -114,6 +114,9 @@ def webhook():
         except Exception as e:
             logger.error(f"Invalid JSON payload: {e}")
             return jsonify({"error": "Invalid JSON payload"}), 400
+
+        if payload is None:
+            return jsonify({"error": "Invalid JSON payload"}), 400
         
         if payload and 'object_attributes' in payload:
             valid, error = validate_mr_payload(payload)
